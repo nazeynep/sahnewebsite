@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahne & Perde | Tiyatro ve Sinema Arşivi</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- GSAP for animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+       :root {
+        --bg-color: #e2d7c8; /* Vintage paper tone */
+        --text-color: #242220; 
+        --accent-color: #7a1d29; /* Saturated theatre red */
+        --card-bg: #ede6da; 
+        --border-color: #c5b6a3;
+    }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            overflow-x: hidden;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Josefin Sans', sans-serif; /* Düzenli ve modern his */
+        }
+
+        h1, h2, h3, h4, .serif {
+            font-family: 'Cormorant Garamond', serif; /* Sanatsal, klasik, sıcak his */
+        }
+
+        /* Subtle Noise Texture for "Handmade, warm" vibe */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* Decorative Background Vertical Grid */
+        .bg-grid {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background-image: linear-gradient(to right, rgba(140, 38, 51, 0.04) 1px, transparent 1px);
+            background-size: 25vw 100%; /* 4 columns */
+            pointer-events: none;
+            z-index: 1; /* Below content but above background */
+        }
+
+        ::selection {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        /* Navbar - Professional Grid Layout */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            padding: 1.5rem 4rem;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+            border-bottom: 1px solid transparent;
+        }
+
+        .navbar.scrolled {
+            background-color: rgba(248, 245, 240, 0.85); /* Glassmorphism */
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 1rem 4rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+            border-bottom: 1px solid rgba(211, 201, 190, 0.5);
+        }
+
+        .nav-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-decoration: none;
+            letter-spacing: 1px;
+            justify-self: start;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            justify-self: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 100%; height: 1px;
+            background-color: var(--accent-color);
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .nav-links a:hover::after {
+            transform: scaleX(1);
+        }
+
+        .nav-actions {
+            justify-self: end;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .btn-outline {
+            text-decoration: none;
+            color: var(--accent-color);
+            border: 1px solid var(--accent-color);
+            padding: 0.6rem 1.5rem;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            z-index: 1;
+        }
+
+        .btn-outline::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: var(--accent-color);
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            z-index: -1;
+        }
+
+        .btn-outline:hover {
+            color: white;
+        }
+
+        .btn-outline:hover::before {
+            transform: translateY(0);
+        }
+
+        .lang-switch {
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 0.85rem;
+            color: var(--text-color);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: 600;
+            opacity: 0.6;
+            transition: opacity 0.3s ease;
+        }
+
+        .lang-switch:hover {
+            opacity: 1;
+        }
+
+        @media (max-width: 900px) {
+            .navbar { grid-template-columns: 1fr 1fr; padding: 1.2rem 2rem; }
+            .navbar.scrolled { padding: 1rem 2rem; }
+            .nav-logo { font-size: 1.6rem; }
+            .nav-links { display: none; }
+            .nav-actions { justify-self: end; gap: 1rem; }
+            .lang-switch { display: none; }
+        }
+
+        /* Spotlight Section (Ayın Ustası) */
+        .spotlight-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 4rem;
+            margin-top: 2rem;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid transparent;
+            transition: all 0.5s ease;
+        }
+
+        .spotlight-container:hover {
+            background-color: white;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+            border-color: var(--border-color);
+            transform: translateY(-8px);
+        }
+
+        .spotlight-image {
+            position: relative;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            aspect-ratio: 4/5;
+        }
+
+        .spotlight-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: grayscale(100%) contrast(1.1);
+            transition: filter 0.6s cubic-bezier(0.25, 1, 0.5, 1), transform 0.6s ease;
+        }
+
+        .spotlight-container:hover .spotlight-image img {
+            filter: grayscale(0%) contrast(1);
+            transform: scale(1.03);
+        }
+
+        .spotlight-content h3 {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+            line-height: 1.1;
+        }
+
+        .spotlight-quote {
+            font-size: 1.6rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            border-left: 3px solid var(--accent-color);
+            padding-left: 1.5rem;
+            margin: 2rem 0;
+            color: var(--text-color);
+            line-height: 1.4;
+        }
+
+        .spotlight-desc {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 2rem;
+        }
+
+        /* Biography Section */
+        .bio-section {
+            text-align: center;
+            max-width: 800px;
+            margin: 8rem auto 4rem auto;
+            padding: 4rem 2rem;
+            border-top: 1px dashed var(--border-color);
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .bio-title {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            color: var(--accent-color);
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .bio-text {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            color: #444;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .bio-signature {
+            margin-top: 2rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.6rem;
+            color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .bio-signature::before, .bio-signature::after {
+            content: "";
+            width: 40px;
+            height: 1px;
+            background-color: var(--border-color);
+        }
+
+        /* Modal (Full Story & Work Details) */
+        .modal {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background-color: rgba(226, 215, 200, 0.92);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background-color: white;
+            width: 90%;
+            max-width: 700px;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 4rem;
+            border-radius: 8px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+            position: relative;
+            transform: translateY(30px);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+            border: 1px solid var(--border-color);
+        }
+
+        .modal.show .modal-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 2rem;
+            font-size: 2rem;
+            color: var(--text-color);
+            cursor: pointer;
+            background: none;
+            border: none;
+            transition: transform 0.3s ease, color 0.3s ease;
+            z-index: 30;
+        }
+
+        .modal-close:hover {
+            transform: rotate(90deg);
+            color: var(--accent-color);
+        }
+        
+        /* Dynamic Work Modal Additions */
+        .work-modal-content {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            min-height: 60vh;
+            max-width: 900px;
+            padding: 0;
+            overflow: hidden;
+            transform: scale(0.95);
+        }
+
+        .modal.show .work-modal-content {
+            transform: scale(1);
+        }
+
+        .wm-img-wrapper {
+            position: relative;
+            background: var(--card-bg);
+            border-right: 1px solid var(--border-color);
+        }
+
+        .wm-img-wrapper img {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            filter: grayscale(70%) sepia(20%);
+        }
+
+        .wm-info {
+            padding: 4rem 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow-y: auto;
+        }
+
+        .wm-meta {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .wm-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            color: var(--text-color);
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .wm-desc {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #555;
+            margin-bottom: 2rem;
+            font-family: 'Josefin Sans', sans-serif;
+        }
+
+        .wm-credits {
+            list-style: none;
+            border-top: 1px dashed var(--border-color);
+            padding-top: 1.5rem;
+        }
+
+        .wm-credits li {
+            margin-bottom: 0.8rem;
+            font-size: 1.05rem;
+            color: #444;
+            display: flex;
+        }
+
+        .wm-credits span {
+            font-weight: 600;
+            color: var(--accent-color);
+            width: 120px;
+            flex-shrink: 0;
+        }
+
+        .modal-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 2rem;
+            line-height: 1.1;
+        }
+
+        .modal-body p {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 1.5rem;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Custom Scrollbar for Modal */
+        .modal-content::-webkit-scrollbar {
+            width: 6px;
+        }
+        .modal-content::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .modal-content::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 10px;
+        }
+        .modal-content::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-color);
+        }
+
+        @media (max-width: 900px) {
+            .spotlight-container { grid-template-columns: 1fr; padding: 2.5rem; gap: 2.5rem; }
+            .spotlight-content h3 { font-size: 2.5rem; }
+            .bio-section { margin-top: 6rem; padding: 3rem 1rem; }
+            .modal-content { padding: 3rem 1.5rem; }
+            .modal-close { top: 1rem; right: 1rem; }
+            .modal-title { font-size: 2rem; }
+            .work-modal-content { grid-template-columns: 1fr; display: flex; flex-direction: column; }
+            .wm-img-wrapper { min-height: 300px; border-right: none; border-bottom: 1px solid var(--border-color); }
+            .wm-info { padding: 2rem; }
+            .wm-title { font-size: 2.2rem; }
+        }
+
+        /* Header & Hero */
+        header {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 10vw, 7rem);
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 1.5rem;
+            color: var(--accent-color);
+            z-index: 2;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            font-weight: 400;
+            max-width: 650px;
+            line-height: 1.6;
+            z-index: 2;
+        }
+
+        /* Double Kinetic Typography Marquee */
+        .marquee-wrapper {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            transform: translateY(-50%) rotate(-3deg);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .marquee-container {
+            white-space: nowrap;
+            overflow: hidden;
+            opacity: 0.04;
+            margin-bottom: -1rem;
+        }
+
+        .marquee {
+            display: inline-block;
+            font-size: 14vw;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            animation: moveLeft 50s linear infinite;
+        }
+
+        .marquee-reverse {
+            display: inline-block;
+            font-size: 11vw;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            animation: moveRight 60s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes moveLeft {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes moveRight {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+
+        /* Spinning Archival Badge */
+        .archive-badge {
+            position: absolute;
+            bottom: 12%;
+            right: 15%;
+            width: 130px;
+            height: 130px;
+            z-index: 5;
+            animation: spin 25s linear infinite;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .archive-badge svg {
+            width: 100%;
+            height: 100%;
+            fill: var(--accent-color);
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* Ornate Divider */
+        .ornate-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 2rem auto;
+            opacity: 0.5;
+            color: var(--accent-color);
+            font-size: 1.5rem;
+        }
+        
+        .ornate-divider::before, .ornate-divider::after {
+            content: '';
+            width: 60px;
+            height: 1px;
+            background-color: var(--accent-color);
+            margin: 0 1.5rem;
+        }
+
+        /* Container & Sections */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 3.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            color: var(--accent-color);
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.7;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Organized Grid Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        /* Card Design - Organized but warm */
+        .card {
+            background-color: var(--card-bg);
+            padding: 2.5rem 2rem;
+            border-radius: 8px;
+            transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+            position: relative;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid transparent;
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 100%; height: 4px;
+            background-color: var(--accent-color);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            background-color: white;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+            border-color: var(--border-color);
+        }
+
+        .card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .card-number {
+            position: absolute;
+            top: 1.5rem;
+            right: 2rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            opacity: 0.04;
+            font-weight: 700;
+            color: var(--accent-color);
+            pointer-events: none;
+            transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+            line-height: 1;
+            z-index: 0;
+        }
+
+        .card:hover .card-number {
+            opacity: 0.12;
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .card-meta {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .card-title {
+            font-size: 2.2rem;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .card-desc {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+            color: #555;
+        }
+
+        .card-link {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.1rem;
+            color: var(--accent-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: gap 0.3s ease;
+        }
+
+        button.card-link {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            text-align: left;
+            outline: none;
+        }
+
+        .card:hover .card-link {
+            gap: 1rem;
+        }
+
+        /* Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1s ease, transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Professional Footer */
+        footer {
+            background-color: var(--bg-color);
+            border-top: 1px solid var(--border-color);
+            padding: 5rem 2rem 2rem 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 4rem;
+        }
+
+        .footer-brand .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-text {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #666;
+            margin-bottom: 2rem;
+            max-width: 320px;
+        }
+
+        .footer-title {
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-color);
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: #666;
+            transition: color 0.3s ease, padding-left 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+            padding-left: 5px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-socials a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            background-color: white;
+        }
+
+        .footer-socials a:hover {
+            background-color: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(106, 26, 36, 0.2);
+        }
+
+        .footer-socials a svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 4rem auto 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-bottom-links a {
+            color: #888;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--accent-color);
+        }
+
+        @media (max-width: 1024px) {
+            .footer-container { grid-template-columns: 1fr 1fr; gap: 3rem; }
+            .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+        }
+
+        @media (max-width: 600px) {
+            .footer-container { grid-template-columns: 1fr; gap: 2.5rem; }
+        }
+
+        /* Üye Ol / Arşive Katıl Modal */
+        .join-modal-content {
+            background-color: var(--card-bg);
+            width: 95%;
+            max-width: 1000px;
+            padding: 4rem;
+            border-radius: 8px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            position: relative;
+            transform: translateY(30px);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+            border: 1px solid var(--border-color);
+            overflow-y: auto;
+            max-height: 90vh;
+        }
+        
+        .modal.show .join-modal-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .join-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .join-text h2 {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .join-text p {
+            font-size: 1.15rem;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 1.5rem;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .join-form {
+            background: white;
+            padding: 3rem;
+            border-radius: 8px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+            position: relative;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem 0 0.5rem 0;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--border-color);
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 1.05rem;
+            color: var(--text-color);
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus {
+            border-bottom-color: var(--accent-color);
+        }
+
+        .form-group label {
+            position: absolute;
+            top: 1rem;
+            left: 0;
+            font-size: 1.05rem;
+            color: #999;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .form-group input:focus ~ label,
+        .form-group input:valid ~ label {
+            top: -1rem;
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .form-select-wrapper {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-select-wrapper select {
+            width: 100%;
+            padding: 0.5rem 0;
+            border: none;
+            border-bottom: 1px solid var(--border-color);
+            outline: none;
+            background: transparent;
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 1.05rem;
+            color: var(--text-color);
+            cursor: pointer;
+        }
+
+        .form-file-wrapper {
+            margin-top: 1.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .form-file-label {
+            display: block;
+            font-size: 0.85rem;
+            color: #999;
+            margin-bottom: 0.5rem;
+            font-family: 'Josefin Sans', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-file-input {
+            width: 100%;
+            padding: 1.5rem 1rem;
+            border: 1px dashed var(--accent-color);
+            background-color: rgba(140, 38, 51, 0.03);
+            border-radius: 4px;
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 0.95rem;
+            color: var(--text-color);
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .form-file-input:hover {
+            background-color: rgba(140, 38, 51, 0.08);
+            border-style: solid;
+        }
+
+        .form-submit {
+            width: 100%;
+            text-align: center;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 1.2rem;
+            font-size: 1rem;
+            font-family: 'Josefin Sans', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            margin-top: 1.5rem;
+        }
+
+        .form-submit:hover {
+            background-color: #6a1a24;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(106, 26, 36, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .join-container { grid-template-columns: 1fr; gap: 2rem; }
+            .join-form { padding: 2rem 1.5rem; }
+            .join-modal-content { padding: 2rem 1.5rem; }
+        }
+
+        /* Modal (Full Story) */
+        @media (max-width: 768px) {
+            .section-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .section-title { font-size: 2.2rem; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#" class="nav-logo">
+            <svg viewBox="0 0 120 120" width="38" height="38" style="margin-right: 0.6rem; vertical-align: middle;">
+                <rect x="10" y="10" width="100" height="100" rx="8" fill="none" stroke="currentColor" stroke-width="6"/>
+                <line x1="10" y1="30" x2="25" y2="30" stroke="currentColor" stroke-width="4"/>
+                <line x1="10" y1="50" x2="25" y2="50" stroke="currentColor" stroke-width="4"/>
+                <line x1="10" y1="70" x2="25" y2="70" stroke="currentColor" stroke-width="4"/>
+                <line x1="10" y1="90" x2="25" y2="90" stroke="currentColor" stroke-width="4"/>
+                <line x1="95" y1="30" x2="110" y2="30" stroke="currentColor" stroke-width="4"/>
+                <line x1="95" y1="50" x2="110" y2="50" stroke="currentColor" stroke-width="4"/>
+                <line x1="95" y1="70" x2="110" y2="70" stroke="currentColor" stroke-width="4"/>
+                <line x1="95" y1="90" x2="110" y2="90" stroke="currentColor" stroke-width="4"/>
+                <line x1="25" y1="10" x2="25" y2="110" stroke="currentColor" stroke-width="3"/>
+                <line x1="95" y1="10" x2="95" y2="110" stroke="currentColor" stroke-width="3"/>
+                <!-- Theater Curtain -->
+                <path d="M25 10 Q 50 40 25 110" fill="currentColor" opacity="0.85"/>
+                <path d="M95 10 Q 70 40 95 110" fill="currentColor" opacity="0.85"/>
+                <!-- Spotlight Star -->
+                <polygon points="60,35 65,55 85,60 65,65 60,85 55,65 35,60 55,55" fill="var(--text-color)" opacity="0.9"/>
+            </svg>
+            Sahne & Perde
+        </a>
+        <ul class="nav-links">
+            <li><a href="#aktif">Sahnede</a></li>
+            <li><a href="#gecmis">Koleksiyon</a></li>
+            <li><a href="#usta">Ayın Ustası</a></li>
+            <li><a href="#biyografi">Küratör</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="#" class="lang-switch">EN</a>
+            <button class="btn-outline" onclick="openJoinModal()" style="font-family: 'Josefin Sans', sans-serif; cursor: pointer; background: transparent;">Arşive Katıl</button>
+        </div>
+    </nav>
+
+    <div class="bg-grid"></div>
+
+    <header>
+        <div class="marquee-wrapper">
+            <div class="marquee-container">
+                <div class="marquee">
+                    SAHNE • PERDE • ARŞİV • SAHNE • PERDE • ARŞİV • SAHNE • PERDE • ARŞİV • 
+                </div>
+            </div>
+            <div class="marquee-container">
+                <div class="marquee-reverse">
+                    KLASİKLER • EFSANELER • GİŞELER • KLASİKLER • EFSANELER • GİŞELER • KLASİKLER • EFSANELER • 
+                </div>
+            </div>
+        </div>
+
+        <div class="archive-badge" title="Özel Koleksiyon">
+            <svg viewBox="0 0 100 100">
+                <path id="curve" fill="transparent" d="M 15, 50 a 35,35 0 1,1 70,0 a 35,35 0 1,1 -70,0" />
+                <text font-family="'Josefin Sans', sans-serif" font-size="11" letter-spacing="4.5" font-weight="600">
+                    <textPath href="#curve">
+                        ÖZEL KOLEKSİYON • ARŞİV •
+                    </textPath>
+                </text>
+            </svg>
+        </div>
+
+        <h1 class="hero-title stagger-item">Sahne & Perde</h1>
+        <p class="hero-subtitle stagger-item">Tiyatro ve sinema dünyasının geçmişine ve bugününe dair detaylı, düzenli ve sımsıcak bir veri tabanı.</p>
+    </header>
+
+    <main class="container">
+        <!-- Aktif Bölüm -->
+        <section id="aktif">
+            <div class="section-header reveal">
+                <h2 class="section-title">Şu An Sahnede / Vizyonda</h2>
+                <span class="section-subtitle serif">Aktif Eserler</span>
+            </div>
+            
+            <div class="grid">
+                <article class="card reveal">
+                    <span class="card-number">01</span>
+                    <div class="card-meta">
+                        <span>Tiyatro</span>
+                        <span>Sezon: 23/24</span>
+                    </div>
+                    <h3 class="card-title">Cimri</h3>
+                    <p class="card-desc">Molière'in ölümsüz eseri. Harpagon'un para tutkusu etrafında şekillenen modern bir uyarlama. Karakter analizleri ve sahne arkası detayları.</p>
+                    <button class="card-link" onclick="openWorkModal('cimri')">Detayları İncele &rarr;</button>
+                </article>
+
+                <article class="card reveal">
+                    <span class="card-number">02</span>
+                    <div class="card-meta">
+                        <span>Sinema</span>
+                        <span>Vizyonda</span>
+                    </div>
+                    <h3 class="card-title">Sonbahar Rüzgarı</h3>
+                    <p class="card-desc">Bağımsız sinemanın ödüllü yönetmeninden, taşra yalnızlığına dair melankolik ama umutlu bir bakış. Çekim notları ve eleştirmen yorumları eklendi.</p>
+                    <button class="card-link" onclick="openWorkModal('sonbahar')">Detayları İncele &rarr;</button>
+                </article>
+
+                <article class="card reveal">
+                    <span class="card-number">03</span>
+                    <div class="card-meta">
+                        <span>Tiyatro</span>
+                        <span>Sezon: 23/24</span>
+                    </div>
+                    <h3 class="card-title">Romeo ve Juliet</h3>
+                    <p class="card-desc">Klasik metnin günümüz metropolüne taşınmış hali. Çatışan iki ailenin modern şirketler olduğu sarsıcı performansın derinlikli incelenişi.</p>
+                    <button class="card-link" onclick="openWorkModal('romeo')">Detayları İncele &rarr;</button>
+                </article>
+            </div>
+        </section>
+
+        <!-- Geçmiş Bölüm -->
+        <div class="ornate-divider">✦</div>
+        <section id="gecmis" style="margin-top: 4rem;">
+            <div class="section-header reveal">
+                <h2 class="section-title">Nostalji & Klasikler</h2>
+                <span class="section-subtitle serif">Geçmiş Arşiv</span>
+            </div>
+            
+            <div class="grid">
+                <article class="card reveal">
+                    <span class="card-number">04</span>
+                    <div class="card-meta">
+                        <span>Sinema</span>
+                        <span>1996</span>
+                    </div>
+                    <h3 class="card-title">Eşkıya</h3>
+                    <p class="card-desc">Türk sinemasının dönüm noktası kabul edilen, Baran ve Cumali'nin İstanbul sokaklarındaki hüzünlü hikayesi. Çekim mekanları haritası ve orijinal senaryo notları.</p>
+                    <button class="card-link" onclick="openWorkModal('eskiya')">Arşivi Aç &rarr;</button>
+                </article>
+
+                <article class="card reveal">
+                    <span class="card-number">05</span>
+                    <div class="card-meta">
+                        <span>Tiyatro</span>
+                        <span>2005 - 2010</span>
+                    </div>
+                    <h3 class="card-title">Ferhangi Şeyler</h3>
+                    <p class="card-desc">Ferhan Şensoy'un yıllarca kapalı gişe oynayan, gündelik hayatı zekice taşlayan tek kişilik efsanevi oyunu. En iyi replikler ve izleyici anıları.</p>
+                    <button class="card-link" onclick="openWorkModal('ferhangi')">Arşivi Aç &rarr;</button>
+                </article>
+                
+                <article class="card reveal">
+                    <span class="card-number">06</span>
+                    <div class="card-meta">
+                        <span>Sinema</span>
+                        <span>1965</span>
+                    </div>
+                    <h3 class="card-title">Sevmek Zamanı</h3>
+                    <p class="card-desc">Surete aşık olmanın, felsefi ve sinematografik bir başyapıta dönüşümü. Metin Erksan'ın sufilik ile harmanladığı bu eserin detaylı okuması.</p>
+                    <button class="card-link" onclick="openWorkModal('sevmek')">Arşivi Aç &rarr;</button>
+                </article>
+            </div>
+        </section>
+
+        <div class="ornate-divider">✦</div>
+        <!-- Ayın Ustası Bölümü -->
+        <section id="usta" style="margin-top: 4rem;">
+            <div class="section-header reveal">
+                <h2 class="section-title">Ayın Ustası</h2>
+                <span class="section-subtitle serif">Efsaneler</span>
+            </div>
+            
+            <div class="spotlight-container reveal">
+                <div class="spotlight-image">
+                    <!-- Placeholder representing a classic theatre scene -->
+                    <img src="https://images.unsplash.com/photo-1540324155970-1c8bf3f75f85?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Yıldız Kenter Sahnede">
+                </div>
+                <div class="spotlight-content">
+                    <h3>Yıldız Kenter</h3>
+                    <p style="text-transform: uppercase; letter-spacing: 2px; font-size: 0.85rem; opacity: 0.7; font-weight: 600;">Tiyatro Oyuncusu ve Yönetmen</p>
+                    <blockquote class="spotlight-quote">
+                        "Ben sahneye her çıkışımda ilk defa çıkıyormuş gibi heyecanlanırım. Çünkü tiyatro, her gece yeniden doğmaktır."
+                    </blockquote>
+                    <p class="spotlight-desc">
+                        Türk tiyatrosunun unutulmaz çınarı Yıldız Kenter'in sahne tozunu yuttuğu ilk yıllardan, kurduğu devasa konservatuvara ve sahnelediği unutulmaz oyunlara uzanan ilham verici serüveni.
+                    </p>
+                    <button class="btn-outline" onclick="openModal()" style="cursor: pointer;">Tüm Hikayeyi Oku</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Biyografi / Hakkımızda Bölümü -->
+        <section id="biyografi" class="bio-section reveal">
+            <h2 class="bio-title">Küratörün Notu</h2>
+            <div class="bio-text">
+                <p>
+                    Sahne & Perde arşivi, bitmeyen bir tutkunun, sararmış senaryoların, perde arkasındaki telaşın ve sessizce akan gözyaşlarının dijital bir dökümüdür. 
+                    Amacım, tiyatro ve sinemanın o büyüleyici atmosferini, geçmişin tozlu raflarından alıp bugünün dünyasına taşımak. 
+                    Buradaki her bir kayıt, soğuk bir veri değil; sanata adanmış bir ömrün yankısıdır.
+                </p>
+            </div>
+            <div class="bio-signature">
+                Nigar Devin
+            </div>
+        </section>
+    </main>
+
+    <!-- Üye Ol / Arşive Katıl Modal -->
+    <div class="modal" id="joinModal" onclick="closeJoinModalOutside(event)">
+        <div class="join-modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" style="top: 1.5rem; right: 2rem; color: var(--accent-color);" onclick="closeJoinModal()">&times;</button>
+            <div class="join-container">
+            <div class="join-text">
+                <h2 class="serif">Arşivin Parçası Ol, Anıları Yaşat</h2>
+                <p>
+                    Sahne & Perde, sadece dijital bir alan değil; hepimizin ortak tiyatro ve sinema belleğidir. Tiyatro biletlerinizi, kulis hikayelerinizi veya sakladığınız eski bir afişi arşive yükleyin.
+                </p>
+                <p>
+                    Üstelik ücretsiz üye olarak; efsanevi sanatçıların bilinmeyen röportajlarına, mektuplarına ve tam metin incelemelerine ilk okuma hakkını elde edin. <strong>İz bırakın!</strong>
+                </p>
+            </div>
+            
+            <form class="join-form" onsubmit="event.preventDefault(); alert('Aramıza hoş geldin! Tiyatro ve Sinema arşiv üyeliğin oluşturuldu. Mail kutunu kontrol et.'); closeJoinModal();">
+                <div class="form-group">
+                    <input type="text" id="fullname" required>
+                    <label for="fullname">Adınız Soyadınız</label>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" required>
+                    <label for="email">E-posta Adresiniz</label>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="password" required>
+                    <label for="password">Bir Şifre Belirleyin</label>
+                </div>
+                <div class="form-select-wrapper">
+                    <select id="interest" required>
+                        <option value="" disabled selected>En Çok Hangisine İlgilisiniz?</option>
+                        <option value="tiyatro">Tiyatro Sahnesi</option>
+                        <option value="sinema">Beyaz Perde (Sinema)</option>
+                        <option value="herikisi">Her İkisi Birden</option>
+                    </select>
+                </div>
+                <div class="form-file-wrapper">
+                    <label class="form-file-label">Belge, Bilet veya Fotoğraf Yükle (İsteğe Bağlı)</label>
+                    <input type="file" id="archiveFile" class="form-file-input" accept="image/*, .pdf, .doc, .docx" title="Arşive eklemek istediğiniz dosyayı seçin">
+                </div>
+                <button type="submit" class="form-submit">Ücretsiz Üye Ol & Gönder</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <!-- Brand Column -->
+            <div class="footer-brand">
+                <a href="#" class="footer-logo">
+                    <svg viewBox="0 0 120 120" width="45" height="45" style="margin-right: 0.8rem; vertical-align: middle;">
+                        <rect x="10" y="10" width="100" height="100" rx="8" fill="none" stroke="currentColor" stroke-width="6"/>
+                        <line x1="10" y1="30" x2="25" y2="30" stroke="currentColor" stroke-width="4"/>
+                        <line x1="10" y1="50" x2="25" y2="50" stroke="currentColor" stroke-width="4"/>
+                        <line x1="10" y1="70" x2="25" y2="70" stroke="currentColor" stroke-width="4"/>
+                        <line x1="10" y1="90" x2="25" y2="90" stroke="currentColor" stroke-width="4"/>
+                        <line x1="95" y1="30" x2="110" y2="30" stroke="currentColor" stroke-width="4"/>
+                        <line x1="95" y1="50" x2="110" y2="50" stroke="currentColor" stroke-width="4"/>
+                        <line x1="95" y1="70" x2="110" y2="70" stroke="currentColor" stroke-width="4"/>
+                        <line x1="95" y1="90" x2="110" y2="90" stroke="currentColor" stroke-width="4"/>
+                        <line x1="25" y1="10" x2="25" y2="110" stroke="currentColor" stroke-width="3"/>
+                        <line x1="95" y1="10" x2="95" y2="110" stroke="currentColor" stroke-width="3"/>
+                        <!-- Theater Curtain -->
+                        <path d="M25 10 Q 50 40 25 110" fill="currentColor" opacity="0.85"/>
+                        <path d="M95 10 Q 70 40 95 110" fill="currentColor" opacity="0.85"/>
+                        <!-- Spotlight Star -->
+                        <polygon points="60,35 65,55 85,60 65,65 60,85 55,65 35,60 55,55" fill="var(--text-color)" opacity="0.9"/>
+                    </svg>
+                    Sahne & Perde
+                </a>
+                <p class="footer-text">
+                    Geçmişin tozlu raflarında saklı kalan tiyatro ve sinema hatıralarını, geleceğin izleyicisine taşıyan bağımsız bir sanat ve hafıza arşivi.
+                </p>
+                <!-- Sosyal Medya İkonları (SVG Formats) -->
+                <div class="footer-socials">
+                    <!-- Twitter / X -->
+                    <a href="#" aria-label="Twitter">
+                        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+                    </a>
+                    <!-- Instagram -->
+                    <a href="#" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"></path></svg>
+                    </a>
+                    <!-- Letterboxd (Custom Cinema Icon if real Letterboxd is tough, using a ticket icon instead) -->
+                    <a href="#" aria-label="Sinema Arşivi">
+                        <svg viewBox="0 0 24 24"><path d="M20 3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 16H5V5h14v14z"></path><path d="M7 12h2v5H7zm4-5h2v10h-2zm4 7h2v3h-2z"></path></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Explore Links -->
+            <div class="footer-column">
+                <h4 class="footer-title">Keşfet</h4>
+                <ul class="footer-links">
+                    <li><a href="#aktif">Sahnede Şu An</a></li>
+                    <li><a href="#gecmis">Koleksiyon Arşivi</a></li>
+                    <li><a href="#usta">Efsaneler Köşesi</a></li>
+                    <li><a href="#">Yazılar ve Yayınlar</a></li>
+                </ul>
+            </div>
+
+            <!-- About Links -->
+            <div class="footer-column">
+                <h4 class="footer-title">Kurumsal</h4>
+                <ul class="footer-links">
+                    <li><a href="#biyografi">Hakkımızda (Küratör)</a></li>
+                    <li><a href="javascript:void(0)" onclick="openJoinModal()">Arşive Katıl</a></li>
+                    <li><a href="#">Arşiv Rehberi</a></li>
+                    <li><a href="#">Manifesto</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div class="footer-column">
+                <h4 class="footer-title">İletişim</h4>
+                <ul class="footer-links">
+                    <li><a href="mailto:iletisim@sahneperde.com" style="font-weight: 600; color: var(--accent-color);">iletisim@sahneperde.com</a></li>
+                    <li><a href="#">Basın Odası</a></li>
+                    <li><a href="#">Sıkça Sorulan Sorular</a></li>
+                    <li><a href="#">Telif Hakkı Bildirimi</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Copyright and Policies -->
+        <div class="footer-bottom">
+            <p>&copy; 2024 Sahne & Perde Arşivi. Tüm Hakları Saklıdır.</p>
+            <div class="footer-bottom-links">
+                <a href="#">Gizlilik Politikası</a>
+                <a href="#">Kullanım Şartları</a>
+                <a href="#">Çerez Tercihleri</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Full Story Modal -->
+    <div class="modal" id="storyModal" onclick="closeModalOutside(event)">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <h2 class="modal-title">Yıldız Kenter:<br>Bir Tiyatro Çınarı</h2>
+            <div class="modal-body">
+                <p>
+                    11 Ekim 1928'de İstanbul'da dünyaya gelen <strong>Yıldız Kenter</strong> (Asıl adıyla Ayşe Yıldız), diplomat bir baba ile sonradan Nadide adını alarak Müslüman olan İngiliz kökenli bir annenin kızıdır. Sanata olan yeteneği küçük yaşlarda keşfedilen Kenter, Ankara Devlet Konservatuvarı Yüksek Bölümü'nü 1948 yılında sınıf atlayarak olağanüstü bir başarıyla bitirdi. Mezuniyetinin ardından on bir yıl boyunca Ankara Devlet Tiyatrosu'nda "Twelfth Night", "Antigone", "Julius Caesar", "Gelin" gibi onlarca önemli eserde başrol üstlendi.
+                </p>
+                <p>
+                    "Rockefeller" bursu kazanarak Amerikan tiyatro sanatı ve öğretim metotları üzerine incelemeler yapan usta isim, 1959 yılında dönemin katı bürokrasisine karşı çıkarak muhalif bir duruş sergiledi. Kardeşi Müşfik Kenter ve eşi Şükran Güngör ile birlikte Devlet Tiyatrosu'ndan ayrılarak İstanbul'da <strong>Karaca Tiyatrosu</strong>'nda çalışmaya başladı. Daha sonra Türkiye'de özel tiyatronun kalbi olacak olan Şişli, Harbiye'deki efsanevi <em>Kenter Tiyatrosu (Kent Oyuncuları)</em> binasını, kelimenin tam anlamıyla koltuk satarak, "inşaat taksitli bilet" uygulamasıyla halkın desteğini alıp sıfırdan inşa ettirdi.
+                </p>
+                <p>
+                    Kariyeri boyunca "Hamlet", "Ben Anadolu", "Martı", "Çöl Faresi", "Pembe Kadın", "Sırça Kümes", "Maria Callas" gibi 100'den fazla oyunda cesur ve unutulmaz performanslar sergiledi. O sadece Türkiye sahnelerini aydınlatmakla kalmadı; Amerika Birleşik Devletleri, İngiltere, Almanya, Hollanda, Kıbrıs ve Sovyetler Birliği'nde oyunlar sahneleyerek Türk tiyatrosunu dünyaya taşıdı. Oynadığı "Ben Anadolu" isimli oyun uluslararası alanda başyapıt kabul edildi.
+                </p>
+                <p>
+                    Eğitimci kimliğiyle de tanınan usta aktris, Ankara Devlet Konservatuvarı ve İstanbul Üniversitesi Devlet Konservatuvarı Tiyatro Bölümü'nde on yıllarca hocalık yaptı. 37 yıl boyunca öğrencilerine sadece oyunculuğu değil, tiyatro ahlakını ve disiplinini öğretti, sayısız "yıldız" yetiştirdi. O sahne disiplinini kusursuzlaştıran teknik altyapısıyla adeta bir okuldur. 
+                </p>
+                <blockquote style="margin: 2rem 0; padding-left: 1.5rem; border-left: 3px solid var(--accent-color); font-style: italic; color: #333; font-size: 1.35rem;">
+                    "Ben sahneye her çıkışımda ilk defa çıkıyormuş gibi heyecanlanırım. Çünkü tiyatro, her gece yeniden doğmaktır. Tiyatro, sevmek demek, paylaşmak demek, acı çekmek demektir."
+                </blockquote>
+                <p>
+                    1981'de tiyatro sanatına katkılarından dolayı "Devlet Sanatçısı" unvanıyla onurlandırıldı. O sadece inanılmaz bir aktris değil, Türkiye'de tiyatroyu fiziksel, ruhsal ve akademik olarak ayakta tutan çelikten bir iradeydi. 17 Kasım 2019'da aramızdan fiziksel olarak ayrılsa da <strong>Sahne & Perde arşivi</strong> olarak Türkiye'nin bu büyük ustasını "Efsaneler" köşesinde sevgi, minnet ve bitmeyen bir hayranlıkla anıyoruz. Perde senin için her zaman açık, Kraliçe!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dynamic Work Modal -->
+    <div class="modal" id="workModal" onclick="closeWorkModalOutside(event)">
+        <div class="modal-content work-modal-content">
+            <button class="modal-close" style="color: var(--accent-color); background: white; border-radius: 50%; width: 35px; height: 35px; line-height: 35px; text-align: center; right: 1rem; top: 1rem; box-shadow: 0 4px 10px rgba(0,0,0,0.1); border: 1px solid var(--border-color); padding: 0;" onclick="closeWorkModal()">&times;</button>
+            <div class="wm-img-wrapper">
+                <img id="wm-img" src="" alt="Eser Görseli">
+            </div>
+            <div class="wm-info">
+                <span id="wm-meta" class="wm-meta"></span>
+                <h2 id="wm-title" class="wm-title"></h2>
+                <p id="wm-desc" class="wm-desc"></p>
+                <ul id="wm-credits" class="wm-credits"></ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Join Modal Functions
+        function openJoinModal() {
+            document.getElementById('joinModal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeJoinModal() {
+            document.getElementById('joinModal').classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        function closeJoinModalOutside(event) {
+            if (event.target === document.getElementById('joinModal')) {
+                closeJoinModal();
+            }
+        }
+        
+        // Archive Database
+        const archiveData = {
+            "cimri": {
+                title: "Cimri",
+                meta: "Tiyatro • Sezon: 23/24",
+                img: "https://images.unsplash.com/photo-1514336109968-3e81ceac8892?auto=format&fit=crop&w=800&q=80",
+                desc: "Molière'in ölümsüz eseri. Harpagon'un para tutkusunun zekice ve karanlık bir hicvi olan bu oyun, dönemin en tartışmalı adaptasyonlarından biri olarak sahneleniyor. İzleyicinin kahkaha ve tebessüm arasında gidip geldiği, altın hırsının aile bağlarını yendiği o efsanevi oyun.",
+                credits: [
+                    "<span>Yönetmen:</span> Deniz K.",
+                    "<span>Yazar:</span> Molière",
+                    "<span>Süre:</span> 120 Dakika",
+                    "<span>İlk Sahne:</span> 15 Ekim 2023"
+                ]
+            },
+            "sonbahar": {
+                title: "Sonbahar Rüzgarı",
+                meta: "Sinema • Vizyonda",
+                img: "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=80",
+                desc: "Bağımsız sinemanın ödüllü yönetmeninden taşra yalnızlığına dair melankolik ama umutlu bir bakış. Sisli Karadeniz ormanlarında bir dostluk öyküsü olarak başlayan film, ana karakterin iç hesaplaşmasına ve kabullenişine dönüşüyor.",
+                credits: [
+                    "<span>Yönetmen:</span> Can B.",
+                    "<span>Görüntü Yön.:</span> Ahmet S.",
+                    "<span>Ödül:</span> Altın Palmiye Adayı",
+                    "<span>Süre:</span> 98 Dakika"
+                ]
+            },
+            "romeo": {
+                title: "Romeo ve Juliet",
+                meta: "Tiyatro • Sezon: 23/24",
+                img: "https://images.unsplash.com/photo-1544078759-99436fe262f2?auto=format&fit=crop&w=800&q=80",
+                desc: "Klasik metnin modern teknoloji metropolüne taşınmış hali. Çatışan iki aile Capulet ve Montague'lerin, rakip borsacı iki dev marka olarak sunulduğu sarsıcı, kanlı ve dinamik bir performans. Şehirde aşk her zamankinden daha tehlikeli.",
+                credits: [
+                    "<span>Yönetmen:</span> Elif A.",
+                    "<span>Uyarlama:</span> W. Shakespeare",
+                    "<span>Dekor Tasarım:</span> Zeynep Y."
+                ]
+            },
+            "eskiya": {
+                title: "Eşkıya",
+                meta: "Sinema • 1996",
+                img: "https://images.unsplash.com/photo-1594909122845-11baa439b7bf?auto=format&fit=crop&w=800&q=80",
+                desc: "Türk sinemasının dönüm noktası kabul edilen; 35 yıl sonra hapisten çıkan efsanevi mafya babası Baran'ın ve genç yeraltı genci Cumali'nin İstanbul sokaklarındaki destansı hikayesi. Şehrin yuttuğu ruhlar ve saf sevda üzerine bir klasik.",
+                credits: [
+                    "<span>Yönetmen:</span> Yavuz Turgul",
+                    "<span>Başroller:</span> Şener Şen, Uğur Yücel",
+                    "<span>Müzikler:</span> Erkan Oğur",
+                    "<span>Süre:</span> 128 Dakika"
+                ]
+            },
+            "ferhangi": {
+                title: "Ferhangi Şeyler",
+                meta: "Tiyatro • 2005 - 2010",
+                img: "https://images.unsplash.com/photo-1521360064223-9c8dfb20b2d6?auto=format&fit=crop&w=800&q=80",
+                desc: "Usta sanatçı Ferhan Şensoy'un yazdığı ve yıllarca kapalı gişe oynayan tek kişilik efsanevi oyun. Gazete ilanlarından siyasete, bakkaldaki sohbetlerden felsefi buhranlara uzanan absürt ve zeki bir monolog. Tiyatro tarihimizin en uzun soluklu eseri.",
+                credits: [
+                    "<span>Yazar & Oyun:</span> Ferhan Şensoy",
+                    "<span>Tür:</span> Tek Kişilik Komedi",
+                    "<span>Toplam Gösterim:</span> +2200 Seans"
+                ]
+            },
+            "sevmek": {
+                title: "Sevmek Zamanı",
+                meta: "Sinema • 1965",
+                img: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=80",
+                desc: "Surete aşık olmanın felsefi ve sinematografik bir başyapıta dönüşümü. Boyacı Halil'in adadaki bir köşkte çalışırken gördüğü bir kadın tablosuna aşık olup, etten ve kemikten olan gerçek kadını sırf gerçeği bozmasın diye reddettiği eşsiz bir klasik.",
+                credits: [
+                    "<span>Yönetmen:</span> Metin Erksan",
+                    "<span>Başroller:</span> Müşfik Kenter, Sema Özcan",
+                    "<span>Tür:</span> Melodram, Sufizm"
+                ]
+            }
+        };
+
+        // Work Modal Functions
+        function openWorkModal(id) {
+            const data = archiveData[id];
+            if (!data) return;
+            
+            document.getElementById('wm-title').innerText = data.title;
+            document.getElementById('wm-meta').innerText = data.meta;
+            document.getElementById('wm-desc').innerText = data.desc;
+            document.getElementById('wm-img').src = data.img;
+            
+            const credUl = document.getElementById('wm-credits');
+            credUl.innerHTML = "";
+            data.credits.forEach(c => {
+                const li = document.createElement('li');
+                li.innerHTML = c;
+                credUl.appendChild(li);
+            });
+
+            document.getElementById('workModal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeWorkModal() {
+            document.getElementById('workModal').classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        function closeWorkModalOutside(event) {
+            if (event.target === document.getElementById('workModal')) {
+                closeWorkModal();
+            }
+        }
+
+        // Biography Modal functions
+        function openModal() {
+            document.getElementById('storyModal').classList.add('show');
+            document.body.style.overflow = 'hidden'; // prevent background scrolling
+        }
+
+        function closeModal() {
+            document.getElementById('storyModal').classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        function closeModalOutside(event) {
+            if (event.target === document.getElementById('storyModal')) {
+                closeModal();
+            }
+        }
+
+        // Navbar Scroll Effect
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Hero Section Initial Animation (GSAP)
+        document.addEventListener('DOMContentLoaded', () => {
+            gsap.from(".stagger-item", {
+                y: 60,
+                opacity: 0,
+                duration: 1.2,
+                stagger: 0.3,
+                ease: "power3.out",
+                delay: 0.2
+            });
+        });
+
+        // Intersection Observer for Scroll Reveals
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const observerOptions = {
+            root: null,
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const sectionObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        revealElements.forEach(el => {
+            sectionObserver.observe(el);
+        });
+    </script>
+</body>
+</html>
